@@ -1,32 +1,15 @@
 {% extends "base.html" %}
 
+
 {% block title %}
 Page title
 {% endblock %}
 
 {% block body %}
-{% for post in posts %}
-<!-- component -->
-<div class="max-w-4xl px-2 my-4 py-6 bg-white rounded-lg shadow-md" style="width: 40rem;">
-    <div cla>
-        <a class="flex items-center" href="#">
-            <img class="mx-4 w-10 h-10 object-cover rounded-full hidden sm:block"
-                src="https://images.unsplash.com/photo-1502980426475-b83966705988?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=373&q=80"
-                alt="avatar">
-            <h1 class="text-gray-700 font-bold">Khatab wedaa</h1>
-        </a>
-    </div>
-
-
-    <div class="mt-5 px-15 items-center">
-        <p class="mt-2 text-gray-700 text-xl">{{post.text}}</p>
-    </div>
-    <div class="mt-2 px-5 flex flex-row-reverse">
-        <span class="font-light text-gray-600">{{post.date}}</span>
-
-    </div>
+<div id="posts-container">
+    {% for post in posts %}
+    {% include "includes/post.html" with post=post show_detail_link=True %}
+    {% endfor %}
 </div>
 
-
-{% endfor %}
 {% endblock %}

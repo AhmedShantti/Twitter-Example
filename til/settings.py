@@ -45,6 +45,7 @@ INSTALLED_APPS = [
 
     'feed',
     'profiles',
+    'followers',
     'sorl.thumbnail',
     'allauth',
     'allauth.account',
@@ -155,3 +156,8 @@ EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 
+STATICFILES_DIRS = [
+    os.path.join(PROJECT_DIR, "frontend/")
+]
+STATIC_ROOT = os.path.join(BASE_DIR, "static")
+STATIC_URL = "/static/"

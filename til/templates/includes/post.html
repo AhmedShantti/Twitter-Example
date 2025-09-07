@@ -1,0 +1,29 @@
+{% load thumbnail %}
+<div class="max-w-4xl px-5 my-4 py-6 bg-white rounded-lg shadow-md" style="width: 40rem;">
+
+    <div class="flex justify-between items-center mt-4">
+
+        <div>
+            <a class="flex items-center" href="{% url 'profiles:detail' post.author.username %}">
+                {% thumbnail post.author.profile.image "60x60" crop="center" as im %}
+                <img src="{{ im.url }}" width="{{ im.width }}" height="{{ im.height }}" style="border-radius: 50%;">
+                {% endthumbnail %}
+                <h1 class="px-3 text-gray-700 font-bold">{{ post.author.username }}</h1>
+            </a>
+        </div>
+        {% if show_detail_link %}
+        <a class="text-blue-600 hover:underline" href="{% url 'feed:detail' post.id%}">Read more</a>
+        {% endif %}
+    </div>
+
+
+
+
+    <div class="mt-5 px-15 items-center">
+        <p class="mt-2 text-gray-700 text-l">{{post.text}}</p>
+    </div>
+    <div class="mt-5 px-5 flex flex-row-reverse">
+        <span class="font-light text-gray-600">{{post.date}}</span>
+
+    </div>
+</div>
