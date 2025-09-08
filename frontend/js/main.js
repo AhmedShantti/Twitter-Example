@@ -1,3 +1,4 @@
+
 document.addEventListener('DOMContentLoaded', () => {
 
     // Helper function to get the CSRF token from the cookies
@@ -193,3 +194,70 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Call the function to set the initial icon on page load
     setInitialIcon();
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const buttons = document.querySelectorAll(".like-button");
+
+    buttons.forEach(button => {
+        button.addEventListener("click", async (e) => {
+            e.preventDefault();
+            console.log("clicked");
+
+            const url = button.dataset.url;
+            if (!url) {
+                console.error("No URL found for this button");
+                return;
+            }
+
+            try {
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers: {
+                        "X-CSRFToken": getCookie("csrftoken"),
+                        "X-Requested-With": "XMLHttpRequest",
+                    },
+                });
+
+                if (!response.ok) {
+                    console.error("Request failed:", response.status);
+                    return;
+                }
+
+                const data = await response.json();
+
+                const svg = button.querySelector("svg");
+                const count = button.querySelector(".like-count");
+
+                if (data.liked) {
+                    svg.setAttribute("fill", "red");
+                    svg.setAttribute("stroke", "none");
+                } else {
+                    svg.setAttribute("fill", "none");
+                    svg.setAttribute("stroke", "currentColor");
+                }
+
+                if (count) count.textContent = data.count;
+
+            } catch (err) {
+                console.error("Error:", err);
+            }
+        });
+    });
+
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== "") {
+            const cookies = document.cookie.split(";");
+            for (let cookie of cookies) {
+                cookie = cookie.trim();
+                if (cookie.startsWith(name + "=")) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+});

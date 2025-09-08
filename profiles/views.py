@@ -21,6 +21,7 @@ class ProfileDetailView(DetailView):
         context =  super().get_context_data(**kwargs)
         context['total_posts'] = Post.objects.filter(author = user).count()
         context['total_followers'] = Follower.objects.filter(following=user).count()
+        context['full_name'] = f"{self.object.first_name} {self.object.last_name}".strip()
 
         if self.request.user.is_authenticated:
             is_following = Follower.objects.filter(followed_by=self.request.user, following=user).exists()
